@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMRS Barwani // Teachers Board</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2.4">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-logo" style="display: flex; align-items: center; gap: 12px;">
+        <img src="emrs_logo.png" alt="EMRS Barwani Logo" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(15, 23, 42, 0.1); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);">
+        <div style="display: flex; flex-direction: column; justify-content: center;">
+          <h1 style="font-size: 15px; font-weight: 600; line-height: 1.2; margin: 0; background: linear-gradient(to right, #0f172a, #1e3a8a); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Eklavya Model Residential School</h1>
+          <span style="font-size: 10px; color: var(--text-dark); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-top: 1px;">Barwani, M.P. • Teachers Grid</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <button id="btn-undo" class="btn btn-secondary" title="Undo" disabled>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          Undo
+        </button>
+        <button id="btn-redo" class="btn btn-secondary" title="Redo" disabled>
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+          Redo
+        </button>
+        <a href="index.html" class="btn btn-secondary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          Single Class View
+        </a>
+        <a href="consolidated.html" class="btn btn-secondary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+          Master Board
+        </a>
+        <button id="btn-export-csv" class="btn btn-secondary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Export CSV
+        </button>
+        <button id="btn-print" class="btn btn-primary">
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+          Print Board
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="app-main">
+      
+      <!-- SIDEBAR -->
+      <aside class="app-sidebar">
+        
+        <!-- LIVE CLASHES PANEL -->
+        <section class="sidebar-card conflicts-panel">
+          <div class="panel-header">
+            <h3>Active Conflicts</h3>
+            <span id="clash-badge" class="badge badge-zero">0</span>
+          </div>
+          <div class="conflicts-list" id="conflicts-list">
+            <!-- Populated dynamically -->
+          </div>
+
+
+        </section>
+
+        <!-- QUICK METRICS -->
+        <section class="sidebar-card load-panel">
+          <h3>Dashboard Insights</h3>
+          <div class="stat-card">
+            <span class="stat-label">Total Assigned Slots:</span>
+            <span class="stat-value" id="stat-total-assignments">0</span>
+          </div>
+          <div class="stat-card" style="margin-top: 10px;">
+            <span class="stat-label">Conflict Status:</span>
+            <span class="stat-value" id="stat-conflict-status">Clear</span>
+          </div>
+        </section>
+
+      </aside>
+
+      <!-- SIDEBAR TOGGLE HANDLE -->
+      <button id="btn-toggle-sidebar" class="sidebar-toggle-handle" title="Toggle Sidebar">
+        <svg class="arrow-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <!-- TIMETABLE AREA -->
+      <section class="timetable-workspace">
+        <div class="workspace-header">
+          <!-- Print-Only School Header -->
+          <div class="print-only-school-header" style="display: none; align-items: center; gap: 15px; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; width: 100%;">
+            <img src="emrs_logo.png" alt="EMRS Logo" style="width: 50px; height: 50px; border-radius: 50%; border: 1px solid #000;">
+            <div>
+              <h1 style="font-size: 18px; font-weight: 700; margin: 0; color: #000;">Eklavya Model Residential School</h1>
+              <p style="font-size: 11px; margin: 2px 0 0 0; color: #333; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Barwani, M.P.</p>
+            </div>
+          </div>
+          <div class="current-view-title">
+            <h2 id="view-title">Teachers Board</h2>
+            <span class="subtitle" id="view-subtitle">Weekly Teachers Consolidated Grid</span>
+          </div>
+          
+          <div class="header-filters" style="display: flex; align-items: center; gap: 20px;">
+            <div class="selector-wrapper" style="flex-direction: row; align-items: center; gap: 8px;">
+              <label for="select-day-filter" style="margin: 0; white-space: nowrap; font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">View Day:</label>
+              <select id="select-day-filter" class="custom-select" style="padding: 6px 12px; width: 140px; font-size: 12px; height: 34px; background-color: var(--bg-card); cursor: pointer;">
+                <option value="All">All Days</option>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+              </select>
+            </div>
+            <div class="grid-legends">
+              <span class="legend"><span class="color-dot conflict"></span> Conflict</span>
+              <span class="legend"><span class="color-dot multiple"></span> Multi-entry</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timetable-grid-container">
+          <table class="timetable-table master-board-table" id="teachers-timetable-table">
+            <thead>
+              <tr>
+                <th class="col-class-header">Teacher</th>
+                <th>Period 1<br><span class="time-label">07:35 - 08:15</span></th>
+                <th>Period 2<br><span class="time-label">08:15 - 08:55</span></th>
+                <th class="col-break-header">Breakfast<br><span class="time-label">08:55 - 09:30</span></th>
+                <th>Period 3<br><span class="time-label">09:30 - 10:10</span></th>
+                <th>Period 4<br><span class="time-label">10:10 - 10:50</span></th>
+                <th>Period 5<br><span class="time-label">10:50 - 11:30</span></th>
+                <th class="col-break-header">Break<br><span class="time-label">11:30 - 11:40</span></th>
+                <th>Period 6<br><span class="time-label">11:40 - 12:20</span></th>
+                <th>Period 7<br><span class="time-label">12:20 - 01:00</span></th>
+                <th>Period 8<br><span class="time-label">01:00 - 01:40</span></th>
+              </tr>
+            </thead>
+            <tbody id="teachers-timetable-body">
+              <!-- Populated dynamically (Rows of teachers) -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="teachers.js?v=2.4"></script>
+</body>
+</html>
